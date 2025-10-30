@@ -199,10 +199,6 @@ class XMLObjectifyInterface(BaseInterface):
         except AttributeError:
             if item == '_parsed_content':
                 raise
-            try:
-                return self.maybe_strip(self.parsed_content.__getattribute__(item))
-            except AttributeError:
-                return None
 
     def maybe_strip(self, value):
         if self.strip and isinstance(value, objectify.ObjectifiedElement):
