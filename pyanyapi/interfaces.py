@@ -263,10 +263,8 @@ class JSONInterface(DictInterface):
     _error_message = 'JSON data can not be parsed.'
 
     def perform_parsing(self):
-        try:
-            return json.loads(self.content)
-        except (ValueError, TypeError):
-            raise ResponseParseError(self._error_message, self.content)
+        """TODO: Implement this function"""
+        pass
 
 
 class YAMLInterface(DictInterface):
