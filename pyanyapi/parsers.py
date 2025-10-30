@@ -128,9 +128,12 @@ class CombinedParser(BaseParser):
         return super(CombinedParser, self).attributes + sum([parser.attributes for parser in self.parsers], [])
 
     def get_interface_kwargs(self):
-        kwargs = super(CombinedParser, self).get_interface_kwargs()
-        kwargs['parsers'] = self.parsers
-        return kwargs
+            """TODO: Implement this function"""
+            interfaces = []
+            for parser in self.parsers:
+                # Each parser is responsible for parsing the content and returning its own interface.
+                interfaces.append(parser.parse(self.content))
+            return {'parsers': interfaces}
 
 
 class LXMLParser(BaseParser):
