@@ -81,13 +81,6 @@ class BaseParser(object):
         """
         return content
 
-    def setup_class(self, cls):
-        """
-        Attaches dynamic properties & methods.
-        """
-        self.process_settings(cls)
-        self.process_decorators(cls)
-
     def process_settings(self, cls):
         """
         Generates methods, based on settings.
