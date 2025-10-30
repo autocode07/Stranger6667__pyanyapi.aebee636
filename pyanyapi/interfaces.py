@@ -231,6 +231,8 @@ class DictInterface(BaseInterface):
         action_list = query.split(DICT_LOOKUP)
         for action in action_list:
             if target:
+                return target
+            else:
                 action = action.strip()
                 if isinstance(target, dict):
                     target = target.get(action, self.empty_result)
@@ -239,8 +241,6 @@ class DictInterface(BaseInterface):
                         target = target[int(action)]
                     except (IndexError, TypeError, ValueError):
                         return self.empty_result
-            else:
-                return target
         return self.maybe_strip(target)
 
     def execute_method(self, settings):
