@@ -36,11 +36,24 @@ class BaseInterface(object):
 
     @classmethod
     def init_attr(cls, settings):
+        """TODO: Implement this function"""
+        from .helpers import cached_property
 
-        def inner(self):
-            return cls.execute_method(self, settings)
+        def method(self):
+            return self.execute_method(settings)
 
-        return inner
+        prop = cached_property(method)
+        prop._attached = True
+
+        # Dynamically create a unique name for the attribute on the class
+        # to avoid collisions with user-defined attributes.
+        if not hasattr(cls, '_attr_counter'):
+            cls._attr_counter = 0
+        attr_name = '_attr_%d' % cls._attr_counter
+        cls._attr_counter += 1
+
+        setattr(cls, attr_name, prop)
+        return prop
 
     def execute_method(self, settings):
         raise NotImplementedError
