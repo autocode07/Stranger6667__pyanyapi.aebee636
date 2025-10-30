@@ -98,7 +98,6 @@ class CombinedInterface(BaseInterface):
             try:
                 if item not in parser.attributes:
                     continue
-                result = getattr(parser.parse(self.content), item, EMPTY_RESULT)
                 # Ignore empty results in current parser
                 if result in (EMPTY_RESULT, parser.interface_class.empty_result):
                     continue
