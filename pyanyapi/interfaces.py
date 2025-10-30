@@ -193,17 +193,6 @@ class XMLObjectifyInterface(BaseInterface):
         except etree.XMLSyntaxError:
             raise ResponseParseError(self._error_message, self.content)
 
-    def __getattribute__(self, item):
-        try:
-            return super(XMLObjectifyInterface, self).__getattribute__(item)
-        except AttributeError:
-            if item == '_parsed_content':
-                raise
-            try:
-                return self.maybe_strip(self.parsed_content.__getattribute__(item))
-            except AttributeError:
-                return None
-
     def maybe_strip(self, value):
         if self.strip and isinstance(value, objectify.ObjectifiedElement):
             if isinstance(value, objectify.StringElement) and value.text is not None:
