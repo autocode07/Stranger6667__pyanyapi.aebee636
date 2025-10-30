@@ -55,7 +55,8 @@ class BaseInterface(object):
         raise NotImplementedError
 
     def parse(self, query):
-        raise NotImplementedError
+        """TODO: Implement this function"""
+        return self.execute_method(query)
 
     def parse_all(self):
         """
