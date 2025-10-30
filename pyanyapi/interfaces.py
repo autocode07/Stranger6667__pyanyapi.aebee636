@@ -68,8 +68,6 @@ class BaseInterface(object):
         )
 
     def maybe_strip(self, value):
-        if self.strip and isinstance(value, string_types):
-            return value.strip()
         return value
 
 
