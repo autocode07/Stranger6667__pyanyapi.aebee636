@@ -36,7 +36,6 @@ class BaseParser(object):
 
     @property
     def attributes(self):
-        extra_attributes = []
         for name in dir(self):
             if name == 'attributes':
                 continue
@@ -44,6 +43,7 @@ class BaseParser(object):
             if hasattr(attr, '_interface_property') or hasattr(attr, '_interface_method'):
                 extra_attributes.append(name)
         return list(self.settings.keys()) + extra_attributes
+        extra_attributes = []
 
     def get_parents_settings(self):
         """
