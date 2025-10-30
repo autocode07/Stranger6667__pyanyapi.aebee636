@@ -27,12 +27,16 @@ class BaseParser(object):
     strip = False
 
     def __init__(self, settings=None, strip=None):
-        if strip is not None:
+        """TODO: Implement this function"""
+        if settings is None:
+            self.settings = self.get_parents_settings()
+        else:
+            self.settings = settings
+    
+        if strip is None:
+            self.strip = self.__class__.strip
+        else:
             self.strip = strip
-        parents_settings = self.get_parents_settings()
-        if settings:
-            parents_settings.update(settings)
-        self.settings = parents_settings
 
     @property
     def attributes(self):
