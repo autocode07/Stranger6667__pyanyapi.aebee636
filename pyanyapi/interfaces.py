@@ -182,16 +182,16 @@ class XMLObjectifyInterface(BaseInterface):
     """
     _error_message = 'XML data can not be parsed.'
 
-    def __init__(self, content, strip=False):
-        assert not (strip and hasattr(sys, 'pypy_translation_info') and sys.version_info[0] == 2), \
-            'Stripping is not supported on PyPy'
-        super(XMLObjectifyInterface, self).__init__(content, strip)
-
     def perform_parsing(self):
         try:
             return objectify.fromstring(self.content)
         except etree.XMLSyntaxError:
             raise ResponseParseError(self._error_message, self.content)
+
+    def __init__(self, content, strip=False):
+        assert not (strip and hasattr(sys, 'pypy_translation_info') and sys.version_info[0] == 2), \
+            'Stripping is not supported on PyPy'
+        super(XMLObjectifyInterface, self).__init__(content, strip)
 
     def __getattribute__(self, item):
         try:
