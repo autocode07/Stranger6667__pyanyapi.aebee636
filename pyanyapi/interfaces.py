@@ -166,7 +166,7 @@ class XMLInterface(XPathInterface):
     _error_message = 'XML data can not be parsed.'
 
 
-class XMLObjectifyInterface(BaseInterface):
+class XMLObjectifyInterface():
     """
     Parse XML in the way, that its attributes can be accessed like attributes of python object:
 
