@@ -207,10 +207,10 @@ class XMLObjectifyInterface(BaseInterface):
     def maybe_strip(self, value):
         if self.strip and isinstance(value, objectify.ObjectifiedElement):
             if isinstance(value, objectify.StringElement) and value.text is not None:
-                value = value.text.strip()
-            else:
                 for key, inner_value in value.__dict__.items():
                     value[key] = self.maybe_strip(inner_value)
+            else:
+                value = value.text.strip()
         return value
 
 
